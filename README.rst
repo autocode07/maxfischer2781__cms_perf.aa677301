@@ -1,0 +1,36 @@
+=================================
+``cms_perf`` - XRootD load sensor
+=================================
+
+.. image:: https://readthedocs.org/projects/cms_perf/badge/?version=latest
+    :target: http://cms_perf.readthedocs.io/en/latest/?badge=latest
+    :alt: Documentation Status
+
+.. image:: https://img.shields.io/pypi/v/cms_perf.svg
+    :alt: Available on PyPI
+    :target: https://pypi.python.org/pypi/cms_perf/
+
+.. image:: https://img.shields.io/github/license/maxfischer2781/cms_perf.svg
+    :alt: License
+    :target: https://github.com/maxfischer2781/cms_perf/blob/master/LICENSE
+
+Sensor for use in the XRootD ``cms.perf`` directive.
+Measures system load, as well as cpu, memory, and network utilization,
+to enable load-balancing in a cluster of multiple XRootD servers.
+
+Installation and Usage
+======================
+
+The sensor can be installed using ``pip``,
+then configured using the ``cms.perf`` directive.
+See the `documentation`_ for details and examples.
+
+Issues and Contributions
+========================
+
+Maintenance and development of ``cms.perf`` is hosted at `GitHub`_.
+For technical issues or suggestions, please open an issue ticket.
+For direct code submissions, please open a pull request.
+
+.. _documentation: https://cms-perf.readthedocs.io/
+.. _GitHub: https://github.com/maxfischer2781/cms_perf
