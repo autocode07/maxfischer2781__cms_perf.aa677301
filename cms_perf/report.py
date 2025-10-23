@@ -75,7 +75,6 @@ def run_forever(
     pio: Callable[[], float],
     sched: PseudoSched = None,
 ):
-    """Write sensor information to stdout every ``interval`` seconds"""
     sensors = (prunq, pcpu, pmem, ppag, pio)
     try:
         for _ in every(interval):
@@ -92,6 +91,7 @@ def run_forever(
             print(flush=True)
     except KeyboardInterrupt:
         pass
+    """Write sensor information to stdout every ``interval`` seconds"""
 
 
 def main():
