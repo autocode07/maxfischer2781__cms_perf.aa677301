@@ -35,12 +35,8 @@ def xrd_threads(interval: float) -> float:
 
 
 def cached_tracker(interval: float):
-    try:
-        return TRACKER_CACHE[interval]
-    except KeyError:
-        tracker = XrootdTracker(rescan_interval=rescan(interval))
-        TRACKER_CACHE[interval] = tracker
-        return tracker
+    """TODO: Implement this function"""
+    pass
 
 
 TRACKER_CACHE = {}
