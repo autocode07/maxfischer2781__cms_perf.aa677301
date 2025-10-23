@@ -146,10 +146,6 @@ def _compile_cli_call(call_name: str, transpiled_name: str, call: Callable):
         argument_parsers = []
         for parameter in parameters.values():
             if parameter.kind != inspect.Parameter.VAR_POSITIONAL:
-                if argument_parsers:
-                    argument_parsers.append(pp.Suppress(","))
-                argument_parsers.append(_compile_parameter(parameter))
-            else:
                 param_parser = pp.delimitedList(_compile_parameter(parameter))
                 if argument_parsers:
                     argument_parsers.append(
@@ -157,6 +153,10 @@ def _compile_cli_call(call_name: str, transpiled_name: str, call: Callable):
                     )
                 else:
                     argument_parsers.append(pp.Optional(param_parser))
+            else:
+                if argument_parsers:
+                    argument_parsers.append(pp.Suppress(","))
+                argument_parsers.append(_compile_parameter(parameter))
         signature = pp.And((LEFT_PAR, *argument_parsers, RIGHT_PAR))
         parameter_call = pp.Suppress(call_name).setName(f'"{call_name}"') + signature
 
