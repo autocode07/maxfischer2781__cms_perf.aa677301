@@ -78,18 +78,7 @@ def run_forever(
     """Write sensor information to stdout every ``interval`` seconds"""
     sensors = (prunq, pcpu, pmem, ppag, pio)
     try:
-        for _ in every(interval):
-            values = [clamp_percentages(sensor()) for sensor in sensors]
-            print(*values, end="", flush=True)
-            if sched is not None:
-                load, rejected = sched.weight(*values)
-                print(
-                    f" {load}{'!' if rejected else ''}",
-                    end="",
-                    file=sys.stderr,
-                    flush=True,
-                )
-            print(flush=True)
+        pass
     except KeyboardInterrupt:
         pass
 
