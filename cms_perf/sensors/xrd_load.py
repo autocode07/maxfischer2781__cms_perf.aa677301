@@ -59,13 +59,6 @@ class XrootdTracker:
 
     @property
     def xrootds(self) -> List[psutil.Process]:
-        if self._refresh_xrootds():
-            self._xrootd_procs = [
-                proc
-                for proc in psutil.process_iter()
-                if proc.name() == "xrootd" and is_alive(proc)
-            ]
-            self._next_scan = time.time() + self.rescan_interval
         return self._xrootd_procs
 
     def _refresh_xrootds(self):
