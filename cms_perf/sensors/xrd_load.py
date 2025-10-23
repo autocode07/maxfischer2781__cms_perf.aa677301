@@ -69,11 +69,20 @@ class XrootdTracker:
         return self._xrootd_procs
 
     def _refresh_xrootds(self):
-        return (
-            not self._xrootd_procs
-            or time.time() > self._next_scan
-            or not all(is_alive(proc) for proc in self._xrootd_procs)
-        )
+        """Refresh the list of XRootD processes"""
+        self._xrootd_procs = []
+        for proc in psutil.process_iter(['pid', 'name', 'cmdline']):
+            try:
+                if proc.info['name'] and 'xrootd' in proc.info['name'].lower():
+                    self._xrootd_procs.append(proc)
+                elif proc.info['cmdline']:
+                    cmdline_str = ' '.join(proc.info['cmdline']).lower()
+                    if 'xrootd' in cmdline_str:
+                        self._xrootd_procs.append(proc)
+            except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+                continue
+    
+        self._next_scan = time.time() + self.rescan_interval
 
     def io_wait(self) -> float:
         return max((xrd.cpu_times().iowait for xrd in self.xrootds), default=0)
